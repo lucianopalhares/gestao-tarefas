@@ -38,3 +38,32 @@ MCP | Fonte | Propósito
     }
   }
 }
+```
+### 2.3 Justificativa das Escolhas
+A escolha dos MCPs visa maximizar a precisão da IA e reduzir alucinações. O MCP **Filesystem** é fundamental para que o Claude Code compreenda a estrutura modular do Laravel (Models, Services, Controllers) e mantenha a consistência arquitetural. O MCP **Postgres** permite a validação em tempo real do schema, garantindo que as exigências de **UUID v4** e **Enums** sejam rigorosamente seguidas na camada de persistência.
+
+## 3. Estrutura de Prompts
+### 3.1 Templates de Prompts Reutilizáveis
+
+**Template: Criação de Model/Entity**
+> "Aja como um desenvolvedor Laravel Sênior. Gere um Model para a entidade [NOME] seguindo o padrão de projeto definido no CLAUDE.md. Requisitos: Use Trait de UUID para a chave primária, defina $fillable com [CAMPOS], aplique Casts para datas e Enums, e gere a Migration correspondente."
+
+**Template: Geração de Testes**
+> "Utilizando PHPUnit, gere uma suíte de testes (unitários e de integração) para [CLASSE/FUNCIONALIDADE]. Critérios: Garanta cobertura mínima de 70%, teste cenários de sucesso e erro, e use Factories para persistência."
+
+## 4. Estratégias de Validação (Checklist de Qualidade)
+Antes de aceitar qualquer código gerado, verifico:
+- [ ] O código utiliza **UUID v4** como chave primária?
+- [ ] Os Enums de **Status** e **Prioridade** seguem exatamente os valores do desafio?
+- [ ] O código respeita os princípios **SOLID** e possui tipagem estrita (`declare(strict_types=1);`)?
+- [ ] Existe uma Factory associada e testes automatizados para a nova funcionalidade?
+
+## 5. Instalação e Setup Técnico
+### 5.1 Comandos de Instalação da CLI
+```bash
+# Instalação global via NPM
+npm install -g @anthropic-ai/claude-code
+
+# Autenticação via Console Mode (API Key)
+# Selecionada Opção 2 no prompt de login
+claude

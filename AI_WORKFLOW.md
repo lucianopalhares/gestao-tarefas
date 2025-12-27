@@ -75,3 +75,13 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 **Data:** 27/12/2025
 **Objetivo:** Criação das entidades Categorias e Tarefas com UUID v4.
 **Status:** Iniciando execução via Claude Code CLI.
+
+#### Passo Técnico: Instalação da CLI
+- **Comando:** `npm install -g @anthropic-ai/claude-code`
+- **Resultado:** Instalação global bem-sucedida da versão v2.0.76.
+- **Contexto:** Necessário para permitir que a IA tenha acesso direto ao sistema de arquivos e ao terminal do Docker via comandos de shell.
+
+#### Validação da CLI e Integração
+- [x] Teste de leitura/escrita de arquivos (MCP Filesystem): OK.
+- [x] Execução de comandos dentro do container via Shell: OK.
+- [x] Inspeção de schema via MCP Postgres: OK.
