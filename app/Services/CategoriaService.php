@@ -23,7 +23,7 @@ class CategoriaService
     /**
      * Busca uma categoria específica por seu ID
      *
-     * @param string $id UUID da categoria
+     * @param  string  $id  UUID da categoria
      * @return Categoria|null Retorna a categoria encontrada ou null se não existir
      */
     public function buscarPorId(string $id): ?Categoria
@@ -34,7 +34,7 @@ class CategoriaService
     /**
      * Cria uma nova categoria no sistema
      *
-     * @param array $dados Array contendo 'nome' e 'cor' da categoria
+     * @param  array  $dados  Array contendo 'nome' e 'cor' da categoria
      * @return Categoria Categoria criada com UUID gerado automaticamente
      */
     public function criar(array $dados): Categoria
@@ -50,15 +50,15 @@ class CategoriaService
     /**
      * Atualiza uma categoria existente
      *
-     * @param string $id UUID da categoria a ser atualizada
-     * @param array $dados Array com campos a atualizar ('nome', 'cor')
+     * @param  string  $id  UUID da categoria a ser atualizada
+     * @param  array  $dados  Array com campos a atualizar ('nome', 'cor')
      * @return Categoria|null Retorna a categoria atualizada ou null se não encontrada
      */
     public function atualizar(string $id, array $dados): ?Categoria
     {
         $categoria = $this->buscarPorId($id);
 
-        if (!$categoria) {
+        if (! $categoria) {
             return null;
         }
 
@@ -75,14 +75,14 @@ class CategoriaService
     /**
      * Remove uma categoria do sistema
      *
-     * @param string $id UUID da categoria a ser removida
+     * @param  string  $id  UUID da categoria a ser removida
      * @return bool Retorna true se removida com sucesso, false se não encontrada
      */
     public function remover(string $id): bool
     {
         $categoria = $this->buscarPorId($id);
 
-        if (!$categoria) {
+        if (! $categoria) {
             return false;
         }
 

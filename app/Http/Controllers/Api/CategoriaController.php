@@ -8,7 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCategoriaRequest;
 use App\Http\Requests\UpdateCategoriaRequest;
 use App\Http\Resources\CategoriaResource;
-use App\Services\CategoriaService;
+use App\Modules\Categorias\Application\DTOs\CreateCategoriaDTO;
+use App\Modules\Categorias\Application\DTOs\UpdateCategoriaDTO;
+use App\Modules\Categorias\Application\Services\CategoriaService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -20,7 +22,7 @@ class CategoriaController extends Controller
     /**
      * Construtor com injeção de dependência do serviço de categorias
      *
-     * @param CategoriaService $categoriaService Serviço responsável pela lógica de negócio
+     * @param  CategoriaService  $categoriaService  Serviço responsável pela lógica de negócio
      */
     public function __construct(
         private readonly CategoriaService $categoriaService
@@ -41,12 +43,13 @@ class CategoriaController extends Controller
     /**
      * Armazena uma nova categoria no sistema
      *
-     * @param StoreCategoriaRequest $request Request validado contendo nome e cor
+     * @param  StoreCategoriaRequest  $request  Request validado contendo nome e cor
      * @return JsonResponse Resposta JSON padronizada com categoria criada (201)
      */
     public function store(StoreCategoriaRequest $request): JsonResponse
     {
-        $categoria = $this->categoriaService->criar($request->validated());
+        $dto = CreateCategoriaDTO::fromArray($request->validated());
+        $categoria = $this->categoriaService->criar($dto);
 
         return $this->successResponse(
             new CategoriaResource($categoria),
@@ -58,14 +61,14 @@ class CategoriaController extends Controller
     /**
      * Exibe uma categoria específica por ID
      *
-     * @param string $id UUID da categoria
+     * @param  string  $id  UUID da categoria
      * @return JsonResponse Resposta JSON com categoria encontrada (200) ou erro (404)
      */
     public function show(string $id): JsonResponse
     {
         $categoria = $this->categoriaService->buscarPorId($id);
 
-        if (!$categoria) {
+        if (! $categoria) {
             return $this->errorResponse('Categoria não encontrada.', 404);
         }
 
@@ -78,15 +81,16 @@ class CategoriaController extends Controller
     /**
      * Atualiza uma categoria existente
      *
-     * @param UpdateCategoriaRequest $request Request validado com dados a atualizar
-     * @param string $id UUID da categoria
+     * @param  UpdateCategoriaRequest  $request  Request validado com dados a atualizar
+     * @param  string  $id  UUID da categoria
      * @return JsonResponse Resposta JSON com categoria atualizada (200) ou erro (404)
      */
     public function update(UpdateCategoriaRequest $request, string $id): JsonResponse
     {
-        $categoria = $this->categoriaService->atualizar($id, $request->validated());
+        $dto = UpdateCategoriaDTO::fromArray($request->validated());
+        $categoria = $this->categoriaService->atualizar($id, $dto);
 
-        if (!$categoria) {
+        if (! $categoria) {
             return $this->errorResponse('Categoria não encontrada.', 404);
         }
 
@@ -99,14 +103,14 @@ class CategoriaController extends Controller
     /**
      * Remove uma categoria do sistema
      *
-     * @param string $id UUID da categoria
+     * @param  string  $id  UUID da categoria
      * @return JsonResponse Resposta JSON confirmando remoção (200) ou erro (404)
      */
     public function destroy(string $id): JsonResponse
     {
         $removido = $this->categoriaService->remover($id);
 
-        if (!$removido) {
+        if (! $removido) {
             return $this->errorResponse('Categoria não encontrada.', 404);
         }
 

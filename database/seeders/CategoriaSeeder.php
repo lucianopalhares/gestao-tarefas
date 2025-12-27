@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\Categoria;
+use App\Modules\Categorias\Domain\Entities\Categoria;
 use Illuminate\Database\Seeder;
 
 class CategoriaSeeder extends Seeder

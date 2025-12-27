@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Models\Categoria;
-use App\Models\Tarefa;
+use App\Modules\Categorias\Domain\Entities\Categoria;
+use App\Modules\Tarefas\Domain\Entities\Tarefa;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Tarefa>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Modules\Tarefas\Domain\Entities\Tarefa>
  */
 class TarefaFactory extends Factory
 {

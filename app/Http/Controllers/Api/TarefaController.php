@@ -8,7 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreTarefaRequest;
 use App\Http\Requests\UpdateTarefaRequest;
 use App\Http\Resources\TarefaResource;
-use App\Services\TarefaService;
+use App\Modules\Tarefas\Application\DTOs\CreateTarefaDTO;
+use App\Modules\Tarefas\Application\DTOs\UpdateTarefaDTO;
+use App\Modules\Tarefas\Application\Services\TarefaService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,7 +23,7 @@ class TarefaController extends Controller
     /**
      * Construtor com injeção de dependência do serviço de tarefas
      *
-     * @param TarefaService $tarefaService Serviço responsável pela lógica de negócio
+     * @param  TarefaService  $tarefaService  Serviço responsável pela lógica de negócio
      */
     public function __construct(
         private readonly TarefaService $tarefaService
@@ -33,7 +35,7 @@ class TarefaController extends Controller
      * Aceita query parameters: ?status=X&prioridade=Y
      * Retorna tarefas paginadas (15 por página) com relacionamento de categoria
      *
-     * @param Request $request Request HTTP com query parameters opcionais
+     * @param  Request  $request  Request HTTP com query parameters opcionais
      * @return AnonymousResourceCollection Collection paginada de recursos TarefaResource
      */
     public function index(Request $request): AnonymousResourceCollection
@@ -55,12 +57,13 @@ class TarefaController extends Controller
     /**
      * Armazena uma nova tarefa no sistema
      *
-     * @param StoreTarefaRequest $request Request validado com dados da tarefa
+     * @param  StoreTarefaRequest  $request  Request validado com dados da tarefa
      * @return JsonResponse Resposta JSON padronizada com tarefa criada (201)
      */
     public function store(StoreTarefaRequest $request): JsonResponse
     {
-        $tarefa = $this->tarefaService->criar($request->validated());
+        $dto = CreateTarefaDTO::fromArray($request->validated());
+        $tarefa = $this->tarefaService->criar($dto);
         $tarefa->load('categoria');
 
         return $this->successResponse(
@@ -73,14 +76,14 @@ class TarefaController extends Controller
     /**
      * Exibe uma tarefa específica por ID
      *
-     * @param string $id UUID da tarefa
+     * @param  string  $id  UUID da tarefa
      * @return JsonResponse Resposta JSON com tarefa encontrada (200) ou erro (404)
      */
     public function show(string $id): JsonResponse
     {
         $tarefa = $this->tarefaService->buscarPorId($id);
 
-        if (!$tarefa) {
+        if (! $tarefa) {
             return $this->errorResponse('Tarefa não encontrada.', 404);
         }
 
@@ -95,15 +98,16 @@ class TarefaController extends Controller
      *
      * Permite atualização parcial dos campos da tarefa
      *
-     * @param UpdateTarefaRequest $request Request validado com dados a atualizar
-     * @param string $id UUID da tarefa
+     * @param  UpdateTarefaRequest  $request  Request validado com dados a atualizar
+     * @param  string  $id  UUID da tarefa
      * @return JsonResponse Resposta JSON com tarefa atualizada (200) ou erro (404)
      */
     public function update(UpdateTarefaRequest $request, string $id): JsonResponse
     {
-        $tarefa = $this->tarefaService->atualizar($id, $request->validated());
+        $dto = UpdateTarefaDTO::fromArray($request->validated());
+        $tarefa = $this->tarefaService->atualizar($id, $dto);
 
-        if (!$tarefa) {
+        if (! $tarefa) {
             return $this->errorResponse('Tarefa não encontrada.', 404);
         }
 
@@ -116,14 +120,14 @@ class TarefaController extends Controller
     /**
      * Remove uma tarefa do sistema
      *
-     * @param string $id UUID da tarefa
+     * @param  string  $id  UUID da tarefa
      * @return JsonResponse Resposta JSON confirmando remoção (200) ou erro (404)
      */
     public function destroy(string $id): JsonResponse
     {
         $removido = $this->tarefaService->remover($id);
 
-        if (!$removido) {
+        if (! $removido) {
             return $this->errorResponse('Tarefa não encontrada.', 404);
         }
 
@@ -138,14 +142,14 @@ class TarefaController extends Controller
      *
      * Define automaticamente status como 'concluida' e registra data_conclusao
      *
-     * @param string $id UUID da tarefa
+     * @param  string  $id  UUID da tarefa
      * @return JsonResponse Resposta JSON com tarefa concluída (200) ou erro (404)
      */
     public function marcarConcluida(string $id): JsonResponse
     {
         $tarefa = $this->tarefaService->marcarComoConcluida($id);
 
-        if (!$tarefa) {
+        if (! $tarefa) {
             return $this->errorResponse('Tarefa não encontrada.', 404);
         }
 

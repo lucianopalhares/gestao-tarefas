@@ -176,3 +176,9 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **Strict Typing:** Inclusão de `declare(strict_types=1);` em todos os arquivos da aplicação.
 - [x] **PHPDoc:** Implementação de DocBlocks padronizados em todos os métodos de Controllers e Services.
 - [x] **Qualidade:** Código preparado para análise estática (PHPStan/Psalm) e documentação automática.
+
+#### Evolução para Arquitetura DDD (Domain-Driven Design)
+- [x] **Modularização:** Organização por Domínios (`Modules/Tarefas` e `Modules/Categorias`).
+- [x] **Desacoplamento de Dados:** Implementação de **DTOs** imutáveis (readonly) para transferência segura de dados entre camadas.
+- [x] **Inversão de Dependência:** Uso de interfaces de Repositório (`Domain/Repositories`) para isolar a lógica de negócio da persistência (Eloquent).
+- [x] **Clean Architecture:** Separação clara entre Entidades de Domínio, Serviços de Aplicação e Implementações de Infraestrutura.

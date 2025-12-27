@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Api;
 
-use App\Models\Categoria;
-use App\Models\Tarefa;
+use App\Modules\Categorias\Domain\Entities\Categoria;
+use App\Modules\Tarefas\Domain\Entities\Tarefa;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

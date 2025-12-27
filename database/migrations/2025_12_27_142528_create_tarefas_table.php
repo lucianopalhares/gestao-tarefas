@@ -20,16 +20,16 @@ return new class extends Migration
             $table->uuid('categoria_id');
             $table->enum('prioridade', ['urgente', 'alta', 'media', 'baixa']);
             $table->enum('status', ['pendente', 'em_andamento', 'concluida', 'cancelada'])
-                  ->default('pendente');
+                ->default('pendente');
             $table->dateTime('data_vencimento');
             $table->dateTime('data_conclusao')->nullable();
             $table->timestamps();
 
             // Foreign key
             $table->foreign('categoria_id')
-                  ->references('id')
-                  ->on('categorias')
-                  ->onDelete('cascade');
+                ->references('id')
+                ->on('categorias')
+                ->onDelete('cascade');
         });
     }
 

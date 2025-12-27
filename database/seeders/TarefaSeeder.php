@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\Categoria;
-use App\Models\Tarefa;
+use App\Modules\Categorias\Domain\Entities\Categoria;
+use App\Modules\Tarefas\Domain\Entities\Tarefa;
 use Illuminate\Database\Seeder;
 
 class TarefaSeeder extends Seeder
@@ -20,6 +20,7 @@ class TarefaSeeder extends Seeder
 
         if ($categorias->isEmpty()) {
             $this->command->warn('Nenhuma categoria encontrada. Execute o CategoriaSeeder primeiro.');
+
             return;
         }
 
@@ -135,8 +136,9 @@ class TarefaSeeder extends Seeder
             // Buscar a categoria pelo nome
             $categoria = $categorias->firstWhere('nome', $tarefaData['categoria_nome']);
 
-            if (!$categoria) {
+            if (! $categoria) {
                 $this->command->warn("Categoria '{['categoria_nome']}' não encontrada.");
+
                 continue;
             }
 
