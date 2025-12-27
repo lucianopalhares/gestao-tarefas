@@ -39,6 +39,11 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
+# Gerar chave da aplicação
+```bash
+docker compose exec app php artisan key:generate
+```
+
 ### 4. Execute as migrações e seeders
 
 ```bash
