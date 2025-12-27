@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use App\Traits\HasUuid;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Categoria extends Model
+{
+    use HasFactory, HasUuid;
+
+    /**
+     * A tabela associada ao modelo
+     */
+    protected $table = 'categorias';
+
+    /**
+     * Os atributos que podem ser preenchidos em massa
+     */
+    protected $fillable = [
+        'nome',
+        'cor',
+    ];
+
+    /**
+     * Relacionamento: Uma categoria tem várias tarefas
+     */
+    public function tarefas(): HasMany
+    {
+        return $this->hasMany(Tarefa::class, 'categoria_id');
+    }
+}

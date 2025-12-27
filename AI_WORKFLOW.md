@@ -85,3 +85,15 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] Teste de leitura/escrita de arquivos (MCP Filesystem): OK.
 - [x] Execução de comandos dentro do container via Shell: OK.
 - [x] Inspeção de schema via MCP Postgres: OK.
+
+## Sessão 2: Modelagem de Dados e Estrutura Inicial (UUID)
+**Data/Hora:** 27/12/2025
+**Objetivo:** Criar as entidades Categoria e Tarefa com UUID v4 e relacionamentos.
+**Ferramenta:** Claude Code CLI v2.0.76
+
+#### Resultado da Execução (Database Layer)
+- [x] Criada Trait `HasUuid` para gestão de PKs não incrementais.
+- [x] Migrations de `categorias` e `tarefas` executadas com sucesso no PostgreSQL.
+- [x] Models configurados com Strict Typing, Casts e Relacionamentos.
+- [x] Factories preparadas para testes de carga e unitários.
+- **Validado por:** Inspecção de schema via Claude Code (11 tabelas totais)
