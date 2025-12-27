@@ -31,19 +31,12 @@ class CategoriaService
      */
     public function criar(array $dados): Categoria
     {
-        try {
-            return Categoria::create([
-                'nome' => $dados['nome'],
-                'cor' => $dados['cor'],
-            ]);
-        } catch (\Exception $e) {
-            Log::error('Erro ao criar categoria', [
-                'dados' => $dados,
-                'erro' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-            ]);
-            throw $e;
-        }
+        Log::info('Criando categoria', ['dados' => $dados]);
+
+        return Categoria::create([
+            'nome' => $dados['nome'],
+            'cor' => $dados['cor'],
+        ]);
     }
 
     /**
@@ -51,28 +44,20 @@ class CategoriaService
      */
     public function atualizar(string $id, array $dados): ?Categoria
     {
-        try {
-            $categoria = $this->buscarPorId($id);
+        $categoria = $this->buscarPorId($id);
 
-            if (!$categoria) {
-                return null;
-            }
-
-            $categoria->update([
-                'nome' => $dados['nome'] ?? $categoria->nome,
-                'cor' => $dados['cor'] ?? $categoria->cor,
-            ]);
-
-            return $categoria->fresh();
-        } catch (\Exception $e) {
-            Log::error('Erro ao atualizar categoria', [
-                'id' => $id,
-                'dados' => $dados,
-                'erro' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-            ]);
-            throw $e;
+        if (!$categoria) {
+            return null;
         }
+
+        Log::info('Atualizando categoria', ['id' => $id, 'dados' => $dados]);
+
+        $categoria->update([
+            'nome' => $dados['nome'] ?? $categoria->nome,
+            'cor' => $dados['cor'] ?? $categoria->cor,
+        ]);
+
+        return $categoria->fresh();
     }
 
     /**
@@ -80,21 +65,14 @@ class CategoriaService
      */
     public function remover(string $id): bool
     {
-        try {
-            $categoria = $this->buscarPorId($id);
+        $categoria = $this->buscarPorId($id);
 
-            if (!$categoria) {
-                return false;
-            }
-
-            return $categoria->delete();
-        } catch (\Exception $e) {
-            Log::error('Erro ao remover categoria', [
-                'id' => $id,
-                'erro' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-            ]);
-            throw $e;
+        if (!$categoria) {
+            return false;
         }
+
+        Log::info('Removendo categoria', ['id' => $id]);
+
+        return $categoria->delete();
     }
 }

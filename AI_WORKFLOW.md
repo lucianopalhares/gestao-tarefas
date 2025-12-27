@@ -166,3 +166,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **Disponibilidade:** Criado endpoint `GET /api/health` para monitoramento de prontidão (Readiness Probe).
 - [x] **Diagnóstico:** Resposta inclui versão do PHP e estado da conexão ativa com o PostgreSQL.
 - [x] **Infraestrutura:** Rota pública projetada para integração com Orquestradores de Containers (Docker/K8s).
+
+#### Padronização de Contrato e Tratamento Global
+- [x] **Arquitetura:** Implementada `ApiResponse` Trait para garantir que 100% das respostas JSON sigam o contrato `{"status", "message", "data"}`.
+- [x] **Handler Centralizado:** Configurado `bootstrap/app.php` para interceptar e formatar automaticamente exceções de Banco de Dados (404), Validação (422) e Infraestrutura (500).
+- [x] **Código Limpo (DRY):** Removida a repetição de tratamento de erros nos Services, delegando a responsabilidade para a camada de infraestrutura do Framework.

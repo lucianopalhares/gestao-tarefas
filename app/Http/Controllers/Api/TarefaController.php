@@ -9,12 +9,15 @@ use App\Http\Requests\StoreTarefaRequest;
 use App\Http\Requests\UpdateTarefaRequest;
 use App\Http\Resources\TarefaResource;
 use App\Services\TarefaService;
+use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class TarefaController extends Controller
 {
+    use ApiResponse;
+
     /**
      * Construtor com injeção de dependência
      */
@@ -48,38 +51,46 @@ class TarefaController extends Controller
     {
         $tarefa = $this->tarefaService->criar($request->validated());
         $tarefa->load('categoria');
-        
-        return (new TarefaResource($tarefa))
-            ->response()
-            ->setStatusCode(201);
+
+        return $this->successResponse(
+            new TarefaResource($tarefa),
+            'Tarefa criada com sucesso.',
+            201
+        );
     }
 
     /**
      * Exibe uma tarefa específica
      */
-    public function show(string $id): TarefaResource|JsonResponse
+    public function show(string $id): JsonResponse
     {
         $tarefa = $this->tarefaService->buscarPorId($id);
 
         if (!$tarefa) {
-            return response()->json(['message' => 'Tarefa não encontrada.'], 404);
+            return $this->errorResponse('Tarefa não encontrada.', 404);
         }
 
-        return new TarefaResource($tarefa);
+        return $this->successResponse(
+            new TarefaResource($tarefa),
+            'Tarefa encontrada com sucesso.'
+        );
     }
 
     /**
      * Atualiza uma tarefa específica
      */
-    public function update(UpdateTarefaRequest $request, string $id): TarefaResource|JsonResponse
+    public function update(UpdateTarefaRequest $request, string $id): JsonResponse
     {
         $tarefa = $this->tarefaService->atualizar($id, $request->validated());
 
         if (!$tarefa) {
-            return response()->json(['message' => 'Tarefa não encontrada.'], 404);
+            return $this->errorResponse('Tarefa não encontrada.', 404);
         }
 
-        return new TarefaResource($tarefa);
+        return $this->successResponse(
+            new TarefaResource($tarefa),
+            'Tarefa atualizada com sucesso.'
+        );
     }
 
     /**
@@ -90,25 +101,29 @@ class TarefaController extends Controller
         $removido = $this->tarefaService->remover($id);
 
         if (!$removido) {
-            return response()->json(['message' => 'Tarefa não encontrada.'], 404);
+            return $this->errorResponse('Tarefa não encontrada.', 404);
         }
 
-        return response()->json([
-            'message' => 'Tarefa removida com sucesso.',
-        ], 200);
+        return $this->successResponse(
+            null,
+            'Tarefa removida com sucesso.'
+        );
     }
 
     /**
      * Marca uma tarefa como concluída
      */
-    public function marcarConcluida(string $id): TarefaResource|JsonResponse
+    public function marcarConcluida(string $id): JsonResponse
     {
         $tarefa = $this->tarefaService->marcarComoConcluida($id);
 
         if (!$tarefa) {
-            return response()->json(['message' => 'Tarefa não encontrada.'], 404);
+            return $this->errorResponse('Tarefa não encontrada.', 404);
         }
 
-        return new TarefaResource($tarefa);
+        return $this->successResponse(
+            new TarefaResource($tarefa),
+            'Tarefa marcada como concluída com sucesso.'
+        );
     }
 }
