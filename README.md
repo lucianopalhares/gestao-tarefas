@@ -1,15 +1,17 @@
 # API de Gestão de Tarefas
 
-API RESTful desenvolvida em Laravel 11 para gerenciamento de tarefas e categorias, utilizando PostgreSQL, Docker e seguindo os princípios SOLID e Clean Code.
+API RESTful desenvolvida em Laravel 11 para gerenciamento de tarefas e categorias, utilizando arquitetura Domain-Driven Design (DDD), PostgreSQL, Docker e seguindo os princípios SOLID e Clean Code.
 
 ## Características
 
 - **Framework**: Laravel 11 (PHP 8.4)
 - **Banco de Dados**: PostgreSQL 16
 - **Identificadores**: UUID v4
-- **Arquitetura**: Controller → Service → Model
+- **Arquitetura**: Domain-Driven Design (DDD) com módulos isolados
+- **Padrões**: Repository Pattern, DTOs, Dependency Injection
 - **Validação**: Form Requests com regras robustas
 - **Testes**: 27 testes Feature com 145 assertions
+- **Análise Estática**: PHPStan/Larastan Nível 5
 - **Docker**: Ambiente completamente containerizado
 
 ## Requisitos
@@ -162,44 +164,74 @@ docker compose exec app ./vendor/bin/pint
 
 ## Estrutura do Projeto
 
-O projeto segue o padrão MVC do Laravel com camadas adicionais:
+O projeto segue a arquitetura **Domain-Driven Design (DDD)** com módulos isolados:
 
 ```
 gestao-tarefas/
 ├── app/
-│   ├── Traits/
-│   │   └── HasUuid.php              # Trait para UUID v4
-│   ├── Models/
-│   │   ├── Categoria.php            # Model Categoria
-│   │   └── Tarefa.php               # Model Tarefa
-│   ├── Services/
-│   │   ├── CategoriaService.php     # Lógica de negócio Categoria
-│   │   └── TarefaService.php        # Lógica de negócio Tarefa
-│   └── Http/
-│       ├── Controllers/Api/
-│       │   ├── CategoriaController.php
-│       │   └── TarefaController.php
-│       ├── Requests/
-│       │   ├── StoreCategoriaRequest.php
-│       │   ├── UpdateCategoriaRequest.php
-│       │   ├── StoreTarefaRequest.php
-│       │   └── UpdateTarefaRequest.php
-│       └── Resources/
-│           ├── CategoriaResource.php
-│           └── TarefaResource.php
+│   ├── Modules/                      # Módulos DDD
+│   │   ├── Categorias/
+│   │   │   ├── Domain/               # Camada de Domínio
+│   │   │   │   ├── Entities/
+│   │   │   │   │   └── Categoria.php             # Entidade de domínio
+│   │   │   │   └── Repositories/
+│   │   │   │       └── CategoriaRepositoryInterface.php
+│   │   │   ├── Application/          # Camada de Aplicação
+│   │   │   │   ├── Services/
+│   │   │   │   │   └── CategoriaService.php      # Casos de uso
+│   │   │   │   └── DTOs/
+│   │   │   │       ├── CreateCategoriaDTO.php
+│   │   │   │       └── UpdateCategoriaDTO.php
+│   │   │   └── Infrastructure/       # Camada de Infraestrutura
+│   │   │       └── Repositories/
+│   │   │           └── EloquentCategoriaRepository.php
+│   │   └── Tarefas/
+│   │       ├── Domain/
+│   │       │   ├── Entities/
+│   │       │   │   └── Tarefa.php
+│   │       │   └── Repositories/
+│   │       │       └── TarefaRepositoryInterface.php
+│   │       ├── Application/
+│   │       │   ├── Services/
+│   │       │   │   └── TarefaService.php
+│   │       │   └── DTOs/
+│   │       │       ├── CreateTarefaDTO.php
+│   │       │       └── UpdateTarefaDTO.php
+│   │       └── Infrastructure/
+│   │           └── Repositories/
+│   │               └── EloquentTarefaRepository.php
+│   ├── Http/                         # Camada de Apresentação
+│   │   ├── Controllers/Api/
+│   │   │   ├── CategoriaController.php
+│   │   │   └── TarefaController.php
+│   │   ├── Requests/
+│   │   │   ├── StoreCategoriaRequest.php
+│   │   │   ├── UpdateCategoriaRequest.php
+│   │   │   ├── StoreTarefaRequest.php
+│   │   │   └── UpdateTarefaRequest.php
+│   │   └── Resources/
+│   │       ├── CategoriaResource.php
+│   │       └── TarefaResource.php
+│   ├── Providers/
+│   │   └── AppServiceProvider.php    # Bindings de DI
+│   └── Traits/
+│       └── HasUuid.php                # Trait para UUID v4
 ├── database/
-│   ├── migrations/                   # Migrações de banco de dados
-│   ├── factories/                    # Factories para testes
-│   └── seeders/                      # Seeders com dados de exemplo
+│   ├── migrations/                    # Migrações de banco de dados
+│   ├── factories/                     # Factories para testes
+│   └── seeders/                       # Seeders com dados de exemplo
 ├── tests/Feature/Api/
-│   ├── CategoriaTest.php            # 10 testes de Categorias
-│   └── TarefaTest.php               # 15 testes de Tarefas
+│   ├── CategoriaTest.php             # 10 testes de Categorias
+│   └── TarefaTest.php                # 15 testes de Tarefas
 ├── routes/
-│   └── api.php                      # Rotas da API
-├── api-docs.md                      # Documentação completa da API
-├── insomnia-collection.json         # Collection Insomnia
-├── postman-collection.json          # Collection Postman
-└── CLAUDE.md                        # Instruções do projeto
+│   └── api.php                       # Rotas da API
+├── docs/
+│   └── adr/
+│       └── 0001-escolha-da-arquitetura-ddd.md  # ADR de arquitetura
+├── api-docs.md                       # Documentação completa da API
+├── insomnia-collection.json          # Collection Insomnia
+├── postman-collection.json           # Collection Postman
+└── CLAUDE.md                         # Instruções do projeto
 ```
 
 ## Endpoints da API
@@ -237,11 +269,45 @@ Implementado através da trait `HasUuid` para garantir:
 - Compatibilidade com sistemas distribuídos
 - Independência de auto-increment do banco
 
-### Arquitetura em Camadas
-**Controller → Service → Model**
-- **Controllers**: Responsáveis apenas por receber requisições e retornar respostas HTTP
-- **Services**: Contém toda a lógica de negócio e regras da aplicação
-- **Models**: Representam as entidades e interagem com o banco de dados
+### Arquitetura Domain-Driven Design (DDD)
+A aplicação foi refatorada de MVC tradicional para DDD, com separação clara de responsabilidades:
+
+**Domain (Domínio)**
+- **Entities**: Entidades de domínio com lógica de negócio
+- **Repository Interfaces**: Contratos de acesso a dados (inversão de dependência)
+
+**Application (Aplicação)**
+- **Services**: Casos de uso e orquestração de operações
+- **DTOs**: Objetos de transferência de dados imutáveis
+
+**Infrastructure (Infraestrutura)**
+- **Repositories**: Implementações concretas usando Eloquent
+- **Persistence**: Interação com banco de dados PostgreSQL
+
+**Presentation (Apresentação)**
+- **Controllers**: Recebem requisições HTTP e delegam para Services
+- **Requests**: Validação de entrada via Form Requests
+- **Resources**: Transformação de dados para JSON
+
+**Benefícios**:
+- Desacoplamento total entre camadas
+- Testabilidade aprimorada (mocks de repositórios)
+- Escalabilidade modular
+- Conformidade com princípios SOLID
+
+### Repository Pattern
+Abstração da camada de persistência:
+- **Interfaces de domínio**: Definem contratos independentes de framework
+- **Implementações Eloquent**: Adaptadores para o ORM do Laravel
+- **Dependency Injection**: Container do Laravel resolve automaticamente
+- **Testabilidade**: Fácil substituição por mocks em testes unitários
+
+### DTOs (Data Transfer Objects)
+Objetos imutáveis para transferência de dados:
+- **CreateDTO / UpdateDTO**: Encapsulam dados de entrada
+- **Desacoplamento**: Services não dependem de Form Requests
+- **Reutilização**: DTOs podem ser usados em diferentes contextos
+- **Type Safety**: Tipagem estrita garante integridade
 
 ### Form Requests
 Validações centralizadas com mensagens customizadas em português:
@@ -332,8 +398,12 @@ docker compose exec app php artisan db:seed
 - **Clean Code**: Código limpo e legível
 - **Nomes em Português**: Tabelas, colunas e campos em português (snake_case)
 
-## Documentação de IA
+## Documentação
 
+### Documentação de Arquitetura
+- **[ADR 0001 - Adoção de DDD](./docs/adr/0001-escolha-da-arquitetura-ddd.md)**: Decisão de refatoração para Domain-Driven Design
+
+### Documentação de IA
 - **[DEV-WORKFLOW.md](./DEV-WORKFLOW.md)**: Configuração do fluxo de desenvolvimento
 - **[AI_WORKFLOW.md](./AI_WORKFLOW.md)**: Registro do processo de desenvolvimento
 - **[CLAUDE.md](./CLAUDE.md)**: Instruções e contexto do projeto

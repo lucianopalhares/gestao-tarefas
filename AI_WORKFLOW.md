@@ -197,3 +197,10 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **Healthcheck:** Configurada verificação ativa de integridade no PostgreSQL (`pg_isready`).
 - [x] **Orquestração Dinâmica:** Definida dependência condicional (`service_healthy`) no serviço da aplicação.
 - [x] **Automação:** Simplificação do script de entrypoint, removendo loops manuais e delegando a gestão de estado ao Docker Engine.
+
+#### Finalização e Documentação de Projeto
+- [x] **README.md:** Atualizado para refletir a arquitetura DDD, padrões de DTO, Repositories e análise estática.
+- [x] **CLAUDE.md:** Sincronizado com as novas diretrizes de desenvolvimento modular e comandos de QA.
+- [x] **Consistência:** Verificada a integridade entre o código fonte e as instruções de instalação/arquitetura.
+
+
