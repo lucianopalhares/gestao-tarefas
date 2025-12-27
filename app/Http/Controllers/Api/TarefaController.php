@@ -19,14 +19,22 @@ class TarefaController extends Controller
     use ApiResponse;
 
     /**
-     * Construtor com injeção de dependência
+     * Construtor com injeção de dependência do serviço de tarefas
+     *
+     * @param TarefaService $tarefaService Serviço responsável pela lógica de negócio
      */
     public function __construct(
         private readonly TarefaService $tarefaService
     ) {}
 
     /**
-     * Lista todas as tarefas com filtros opcionais
+     * Lista todas as tarefas com filtros opcionais e paginação
+     *
+     * Aceita query parameters: ?status=X&prioridade=Y
+     * Retorna tarefas paginadas (15 por página) com relacionamento de categoria
+     *
+     * @param Request $request Request HTTP com query parameters opcionais
+     * @return AnonymousResourceCollection Collection paginada de recursos TarefaResource
      */
     public function index(Request $request): AnonymousResourceCollection
     {
@@ -40,12 +48,15 @@ class TarefaController extends Controller
             // Sem filtros, listar todas
             $tarefas = $this->tarefaService->listarTodas();
         }
-        
+
         return TarefaResource::collection($tarefas);
     }
 
     /**
-     * Armazena uma nova tarefa
+     * Armazena uma nova tarefa no sistema
+     *
+     * @param StoreTarefaRequest $request Request validado com dados da tarefa
+     * @return JsonResponse Resposta JSON padronizada com tarefa criada (201)
      */
     public function store(StoreTarefaRequest $request): JsonResponse
     {
@@ -60,7 +71,10 @@ class TarefaController extends Controller
     }
 
     /**
-     * Exibe uma tarefa específica
+     * Exibe uma tarefa específica por ID
+     *
+     * @param string $id UUID da tarefa
+     * @return JsonResponse Resposta JSON com tarefa encontrada (200) ou erro (404)
      */
     public function show(string $id): JsonResponse
     {
@@ -77,7 +91,13 @@ class TarefaController extends Controller
     }
 
     /**
-     * Atualiza uma tarefa específica
+     * Atualiza uma tarefa existente
+     *
+     * Permite atualização parcial dos campos da tarefa
+     *
+     * @param UpdateTarefaRequest $request Request validado com dados a atualizar
+     * @param string $id UUID da tarefa
+     * @return JsonResponse Resposta JSON com tarefa atualizada (200) ou erro (404)
      */
     public function update(UpdateTarefaRequest $request, string $id): JsonResponse
     {
@@ -94,7 +114,10 @@ class TarefaController extends Controller
     }
 
     /**
-     * Remove uma tarefa específica
+     * Remove uma tarefa do sistema
+     *
+     * @param string $id UUID da tarefa
+     * @return JsonResponse Resposta JSON confirmando remoção (200) ou erro (404)
      */
     public function destroy(string $id): JsonResponse
     {
@@ -112,6 +135,11 @@ class TarefaController extends Controller
 
     /**
      * Marca uma tarefa como concluída
+     *
+     * Define automaticamente status como 'concluida' e registra data_conclusao
+     *
+     * @param string $id UUID da tarefa
+     * @return JsonResponse Resposta JSON com tarefa concluída (200) ou erro (404)
      */
     public function marcarConcluida(string $id): JsonResponse
     {

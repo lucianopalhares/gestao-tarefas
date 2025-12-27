@@ -171,3 +171,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **Arquitetura:** Implementada `ApiResponse` Trait para garantir que 100% das respostas JSON sigam o contrato `{"status", "message", "data"}`.
 - [x] **Handler Centralizado:** Configurado `bootstrap/app.php` para interceptar e formatar automaticamente exceções de Banco de Dados (404), Validação (422) e Infraestrutura (500).
 - [x] **Código Limpo (DRY):** Removida a repetição de tratamento de erros nos Services, delegando a responsabilidade para a camada de infraestrutura do Framework.
+
+#### Documentação de Código e Tipagem
+- [x] **Strict Typing:** Inclusão de `declare(strict_types=1);` em todos os arquivos da aplicação.
+- [x] **PHPDoc:** Implementação de DocBlocks padronizados em todos os métodos de Controllers e Services.
+- [x] **Qualidade:** Código preparado para análise estática (PHPStan/Psalm) e documentação automática.

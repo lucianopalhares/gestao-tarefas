@@ -18,24 +18,31 @@ class CategoriaController extends Controller
     use ApiResponse;
 
     /**
-     * Construtor com injeção de dependência
+     * Construtor com injeção de dependência do serviço de categorias
+     *
+     * @param CategoriaService $categoriaService Serviço responsável pela lógica de negócio
      */
     public function __construct(
         private readonly CategoriaService $categoriaService
     ) {}
 
     /**
-     * Lista todas as categorias
+     * Lista todas as categorias do sistema
+     *
+     * @return AnonymousResourceCollection Collection de recursos CategoriaResource
      */
     public function index(): AnonymousResourceCollection
     {
         $categorias = $this->categoriaService->listarTodas();
-        
+
         return CategoriaResource::collection($categorias);
     }
 
     /**
-     * Armazena uma nova categoria
+     * Armazena uma nova categoria no sistema
+     *
+     * @param StoreCategoriaRequest $request Request validado contendo nome e cor
+     * @return JsonResponse Resposta JSON padronizada com categoria criada (201)
      */
     public function store(StoreCategoriaRequest $request): JsonResponse
     {
@@ -49,7 +56,10 @@ class CategoriaController extends Controller
     }
 
     /**
-     * Exibe uma categoria específica
+     * Exibe uma categoria específica por ID
+     *
+     * @param string $id UUID da categoria
+     * @return JsonResponse Resposta JSON com categoria encontrada (200) ou erro (404)
      */
     public function show(string $id): JsonResponse
     {
@@ -66,7 +76,11 @@ class CategoriaController extends Controller
     }
 
     /**
-     * Atualiza uma categoria específica
+     * Atualiza uma categoria existente
+     *
+     * @param UpdateCategoriaRequest $request Request validado com dados a atualizar
+     * @param string $id UUID da categoria
+     * @return JsonResponse Resposta JSON com categoria atualizada (200) ou erro (404)
      */
     public function update(UpdateCategoriaRequest $request, string $id): JsonResponse
     {
@@ -83,7 +97,10 @@ class CategoriaController extends Controller
     }
 
     /**
-     * Remove uma categoria específica
+     * Remove uma categoria do sistema
+     *
+     * @param string $id UUID da categoria
+     * @return JsonResponse Resposta JSON confirmando remoção (200) ou erro (404)
      */
     public function destroy(string $id): JsonResponse
     {

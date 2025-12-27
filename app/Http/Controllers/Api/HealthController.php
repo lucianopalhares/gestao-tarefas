@@ -14,7 +14,14 @@ class HealthController extends Controller
     use ApiResponse;
 
     /**
-     * Retorna o status de saúde da API
+     * Retorna o status de saúde da API (Health Check)
+     *
+     * Verifica a disponibilidade da API e a conexão com o banco de dados.
+     * Endpoint público usado para monitoramento (Kubernetes, AWS ELB, etc)
+     *
+     * @return JsonResponse Resposta JSON com versão PHP e status do database
+     *                      - php_version: Versão do PHP em execução
+     *                      - database: "ok" se conectado, "error" se falhou
      */
     public function check(): JsonResponse
     {

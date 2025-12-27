@@ -13,7 +13,12 @@ use Illuminate\Support\Facades\Log;
 class TarefaService
 {
     /**
-     * Lista todas as tarefas com relacionamentos paginadas
+     * Lista todas as tarefas do sistema com paginação
+     *
+     * Retorna tarefas com relacionamento de categoria carregado (eager loading)
+     * paginadas em grupos de 15 itens por página
+     *
+     * @return LengthAwarePaginator Paginador com tarefas e suas categorias
      */
     public function listarTodas(): LengthAwarePaginator
     {
@@ -21,7 +26,14 @@ class TarefaService
     }
 
     /**
-     * Lista tarefas com filtros opcionais combinados e paginação
+     * Lista tarefas com filtros opcionais de status e/ou prioridade
+     *
+     * Permite filtrar tarefas por status, prioridade ou ambos simultaneamente.
+     * Retorna tarefas paginadas em grupos de 15 itens
+     *
+     * @param string|null $status Status da tarefa (pendente, em_andamento, concluida, cancelada)
+     * @param string|null $prioridade Prioridade da tarefa (urgente, alta, media, baixa)
+     * @return LengthAwarePaginator Paginador com tarefas filtradas
      */
     public function listarComFiltros(?string $status = null, ?string $prioridade = null): LengthAwarePaginator
     {
@@ -39,7 +51,10 @@ class TarefaService
     }
 
     /**
-     * Busca uma tarefa por ID
+     * Busca uma tarefa específica por seu ID
+     *
+     * @param string $id UUID da tarefa
+     * @return Tarefa|null Retorna a tarefa com categoria ou null se não existir
      */
     public function buscarPorId(string $id): ?Tarefa
     {
@@ -47,7 +62,17 @@ class TarefaService
     }
 
     /**
-     * Cria uma nova tarefa
+     * Cria uma nova tarefa no sistema
+     *
+     * @param array $dados Array contendo dados da tarefa:
+     *                     - titulo (obrigatório)
+     *                     - descricao (opcional)
+     *                     - categoria_id (obrigatório, UUID)
+     *                     - prioridade (obrigatório: urgente|alta|media|baixa)
+     *                     - status (opcional, padrão: pendente)
+     *                     - data_vencimento (obrigatório, datetime)
+     *                     - data_conclusao (opcional, datetime)
+     * @return Tarefa Tarefa criada com UUID gerado automaticamente
      */
     public function criar(array $dados): Tarefa
     {
@@ -66,6 +91,13 @@ class TarefaService
 
     /**
      * Atualiza uma tarefa existente
+     *
+     * Permite atualização parcial dos campos. Apenas os campos fornecidos
+     * no array $dados serão atualizados
+     *
+     * @param string $id UUID da tarefa a ser atualizada
+     * @param array $dados Array com campos a atualizar (titulo, descricao, categoria_id, prioridade, status, data_vencimento, data_conclusao)
+     * @return Tarefa|null Retorna a tarefa atualizada ou null se não encontrada
      */
     public function atualizar(string $id, array $dados): ?Tarefa
     {
@@ -91,7 +123,10 @@ class TarefaService
     }
 
     /**
-     * Remove uma tarefa
+     * Remove uma tarefa do sistema
+     *
+     * @param string $id UUID da tarefa a ser removida
+     * @return bool Retorna true se removida com sucesso, false se não encontrada
      */
     public function remover(string $id): bool
     {
@@ -108,6 +143,12 @@ class TarefaService
 
     /**
      * Marca uma tarefa como concluída
+     *
+     * Atualiza o status para 'concluida' e define a data_conclusao
+     * com a data/hora atual do sistema
+     *
+     * @param string $id UUID da tarefa a ser marcada como concluída
+     * @return Tarefa|null Retorna a tarefa atualizada ou null se não encontrada
      */
     public function marcarComoConcluida(string $id): ?Tarefa
     {
@@ -128,7 +169,10 @@ class TarefaService
     }
 
     /**
-     * Lista tarefas por status
+     * Lista tarefas filtradas por status específico
+     *
+     * @param string $status Status para filtrar (pendente, em_andamento, concluida, cancelada)
+     * @return Collection Coleção de tarefas com o status especificado
      */
     public function listarPorStatus(string $status): Collection
     {
@@ -138,7 +182,10 @@ class TarefaService
     }
 
     /**
-     * Lista tarefas por prioridade
+     * Lista tarefas filtradas por prioridade específica
+     *
+     * @param string $prioridade Prioridade para filtrar (urgente, alta, media, baixa)
+     * @return Collection Coleção de tarefas com a prioridade especificada
      */
     public function listarPorPrioridade(string $prioridade): Collection
     {
