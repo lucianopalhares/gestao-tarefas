@@ -39,18 +39,27 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-# Gerar chave da aplicação
+### 4. Gerar chave da aplicação
 ```bash
 docker compose exec app php artisan key:generate
 ```
 
-### 4. Execute as migrações e seeders
-
+### 5. Gerar migrates e dados
 ```bash
 docker compose exec app php artisan migrate --seed
 ```
 
-### 5. Acesse a API
+### 6. Rodar a suíte de testes (PHPUnit + SQLite in-memory)
+```bash
+docker compose exec app php artisan test
+```
+
+### 7. Rodar a análise estática (PHPStan Nível 5)
+```bash
+docker compose exec app composer analyze
+```
+
+### 8. Acesse a API
 
 A API estará disponível em: `http://localhost:8000/api`
 
