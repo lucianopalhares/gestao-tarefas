@@ -187,3 +187,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **ADR (Architecture Decision Record):** Documentada a transição para DDD, justificando o uso de DTOs e Repository Pattern.
 - [x] **Refatoração de Infraestrutura:** Removidos diretórios legados do MVC clássico (`app/Models`, `app/Services`) para evitar ambiguidade.
 - [x] **Análise Estática:** Preparação do ambiente para validação de tipos via PHPStan (Nível 5).
+
+#### Garantia de Qualidade e Análise Estática
+- [x] **PHPStan / Larastan:** Implementada análise estática de código no Nível 5 (Rigoroso).
+- [x] **Tipagem Segura:** Resolvidas inconsistências de propriedades Eloquent via PHPDoc `@mixin`.
+- [x] **Integração:** Adicionado comando `composer analyze` para facilitar auditorias de código e CI/CD.
