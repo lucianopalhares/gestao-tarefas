@@ -65,7 +65,7 @@ class CategoriaService
         if (!$categoria) {
             return false;
         }
-
+        
         return $categoria->delete();
     }
 }

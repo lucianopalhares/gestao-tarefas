@@ -19,6 +19,24 @@ class TarefaService
     }
 
     /**
+     * Lista tarefas com filtros opcionais combinados
+     */
+    public function listarComFiltros(?string $status = null, ?string $prioridade = null): Collection
+    {
+        $query = Tarefa::with('categoria');
+
+        if ($status) {
+            $query->where('status', $status);
+        }
+
+        if ($prioridade) {
+            $query->where('prioridade', $prioridade);
+        }
+
+        return $query->get();
+    }
+
+    /**
      * Busca uma tarefa por ID
      */
     public function buscarPorId(string $id): ?Tarefa
@@ -76,7 +94,7 @@ class TarefaService
         if (!$tarefa) {
             return false;
         }
-
+        
         return $tarefa->delete();
     }
 

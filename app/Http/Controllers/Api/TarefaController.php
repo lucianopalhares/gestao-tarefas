@@ -30,16 +30,11 @@ class TarefaController extends Controller
         $status = $request->query('status');
         $prioridade = $request->query('prioridade');
 
-        // Se tiver filtro de status
-        if ($status) {
-            $tarefas = $this->tarefaService->listarPorStatus($status);
-        }
-        // Se tiver filtro de prioridade
-        elseif ($prioridade) {
-            $tarefas = $this->tarefaService->listarPorPrioridade($prioridade);
-        }
-        // Sem filtros, listar todas
-        else {
+        // Se houver qualquer filtro, usar método com filtros
+        if ($status || $prioridade) {
+            $tarefas = $this->tarefaService->listarComFiltros($status, $prioridade);
+        } else {
+            // Sem filtros, listar todas
             $tarefas = $this->tarefaService->listarTodas();
         }
         
@@ -65,13 +60,11 @@ class TarefaController extends Controller
     public function show(string $id): TarefaResource|JsonResponse
     {
         $tarefa = $this->tarefaService->buscarPorId($id);
-        
+
         if (!$tarefa) {
-            return response()->json([
-                'message' => 'Tarefa não encontrada.',
-            ], 404);
+            return response()->json(['message' => 'Tarefa não encontrada.'], 404);
         }
-        
+
         return new TarefaResource($tarefa);
     }
 
@@ -81,13 +74,11 @@ class TarefaController extends Controller
     public function update(UpdateTarefaRequest $request, string $id): TarefaResource|JsonResponse
     {
         $tarefa = $this->tarefaService->atualizar($id, $request->validated());
-        
+
         if (!$tarefa) {
-            return response()->json([
-                'message' => 'Tarefa não encontrada.',
-            ], 404);
+            return response()->json(['message' => 'Tarefa não encontrada.'], 404);
         }
-        
+
         return new TarefaResource($tarefa);
     }
 
@@ -97,13 +88,11 @@ class TarefaController extends Controller
     public function destroy(string $id): JsonResponse
     {
         $removido = $this->tarefaService->remover($id);
-        
+
         if (!$removido) {
-            return response()->json([
-                'message' => 'Tarefa não encontrada.',
-            ], 404);
+            return response()->json(['message' => 'Tarefa não encontrada.'], 404);
         }
-        
+
         return response()->json([
             'message' => 'Tarefa removida com sucesso.',
         ], 200);
@@ -115,13 +104,11 @@ class TarefaController extends Controller
     public function marcarConcluida(string $id): TarefaResource|JsonResponse
     {
         $tarefa = $this->tarefaService->marcarComoConcluida($id);
-        
+
         if (!$tarefa) {
-            return response()->json([
-                'message' => 'Tarefa não encontrada.',
-            ], 404);
+            return response()->json(['message' => 'Tarefa não encontrada.'], 404);
         }
-        
+
         return new TarefaResource($tarefa);
     }
 }
