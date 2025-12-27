@@ -10,6 +10,7 @@ use App\Http\Requests\UpdateTarefaRequest;
 use App\Http\Resources\TarefaResource;
 use App\Services\TarefaService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class TarefaController extends Controller
@@ -22,11 +23,25 @@ class TarefaController extends Controller
     ) {}
 
     /**
-     * Lista todas as tarefas
+     * Lista todas as tarefas com filtros opcionais
      */
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): AnonymousResourceCollection
     {
-        $tarefas = $this->tarefaService->listarTodas();
+        $status = $request->query('status');
+        $prioridade = $request->query('prioridade');
+
+        // Se tiver filtro de status
+        if ($status) {
+            $tarefas = $this->tarefaService->listarPorStatus($status);
+        }
+        // Se tiver filtro de prioridade
+        elseif ($prioridade) {
+            $tarefas = $this->tarefaService->listarPorPrioridade($prioridade);
+        }
+        // Sem filtros, listar todas
+        else {
+            $tarefas = $this->tarefaService->listarTodas();
+        }
         
         return TarefaResource::collection($tarefas);
     }
