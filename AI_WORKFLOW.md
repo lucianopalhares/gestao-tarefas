@@ -97,3 +97,13 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] Models configurados com Strict Typing, Casts e Relacionamentos.
 - [x] Factories preparadas para testes de carga e unitários.
 - **Validado por:** Inspecção de schema via Claude Code (11 tabelas totais)
+
+#### Implementação da Camada de Negócio e API
+- **Arquitetura:** Implementado padrão Controller -> Service -> Model (SOLID).
+- **Validação:** Criados FormRequests customizados com validação de Enums e UUIDs.
+- **Transformação:** Utilizados API Resources para garantir contratos de resposta JSON consistentes.
+- **Destaques Técnicos:**
+    - Uso de `declare(strict_types=1);` em todos os novos componentes.
+    - Injeção de dependência dos Services nos Controllers.
+    - Implementação de lógica de conclusão de tarefa com método PATCH dedicado.
+    - Configuração inicial do Laravel Sanctum para futura autenticação.
