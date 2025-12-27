@@ -9,6 +9,9 @@ use App\Modules\Tarefas\Domain\Repositories\TarefaRepositoryInterface;
 use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
+/**
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
+ */
 class EloquentTarefaRepository implements TarefaRepositoryInterface
 {
     /**

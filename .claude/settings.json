@@ -2,7 +2,7 @@
   "mcpServers": {
     "filesystem": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/dev/dev/gestao-tarefas2/gestao-tarefas"]
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
     },
     "postgres": {
       "command": "npx",

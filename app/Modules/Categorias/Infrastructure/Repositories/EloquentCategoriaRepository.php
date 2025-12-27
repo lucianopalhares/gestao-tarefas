@@ -8,6 +8,9 @@ use App\Modules\Categorias\Domain\Entities\Categoria;
 use App\Modules\Categorias\Domain\Repositories\CategoriaRepositoryInterface;
 use Illuminate\Database\Eloquent\Collection;
 
+/**
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
+ */
 class EloquentCategoriaRepository implements CategoriaRepositoryInterface
 {
     /**

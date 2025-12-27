@@ -10,6 +10,9 @@ use App\Modules\Tarefas\Domain\Repositories\TarefaRepositoryInterface;
 use App\Modules\Tarefas\Infrastructure\Repositories\EloquentTarefaRepository;
 use Illuminate\Support\ServiceProvider;
 
+/**
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
+ */
 class AppServiceProvider extends ServiceProvider
 {
     /**

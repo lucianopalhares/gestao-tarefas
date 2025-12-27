@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Collection;
  * Interface do repositório de Categorias
  *
  * Define o contrato para operações de persistência de categorias
+ *
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
  */
 interface CategoriaRepositoryInterface
 {

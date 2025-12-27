@@ -6,6 +6,8 @@ namespace App\Modules\Categorias\Application\DTOs;
 
 /**
  * DTO para atualização de uma categoria existente
+ *
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
  */
 readonly class UpdateCategoriaDTO
 {

@@ -207,3 +207,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **CLAUDE.md:** Sincronizado com a arquitetura DDD Modular, definindo os checklists de desenvolvimento para futuras manutenções.
 - [x] **Qualidade:** Reafirmado o compromisso com PHPStan Nível 5 e PSR-12 como padrão do repositório.
 - [x] **Integração:** Projeto pronto para entrega com documentação técnica e arquitetural completa.
+
+#### Personalização e Portabilidade Final
+- [x] **Assinatura de Código:** Adicionada tag `@author` com nome e e-mail em todas as classes das camadas Domain, Application, Infrastructure e Interface.
+- [x] **MCP Dinâmico:** Configurado o `Filesystem MCP` para utilizar caminhos relativos (`.`), eliminando dependências de caminhos absolutos do host.
+- [x] **Consistência de Identidade:** Todos os arquivos refletem a autoria oficial do projeto para avaliação.

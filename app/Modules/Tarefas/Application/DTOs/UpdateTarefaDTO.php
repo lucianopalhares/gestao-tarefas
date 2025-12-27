@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Tarefas\Application\DTOs;
 
+/**
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
+ */
 readonly class UpdateTarefaDTO
 {
     public function __construct(

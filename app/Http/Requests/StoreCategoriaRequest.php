@@ -6,6 +6,9 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
+ */
 class StoreCategoriaRequest extends FormRequest
 {
     /**

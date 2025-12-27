@@ -6,6 +6,8 @@ namespace App\Modules\Categorias\Application\DTOs;
 
 /**
  * DTO para criação de uma nova categoria
+ *
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
  */
 readonly class CreateCategoriaDTO
 {

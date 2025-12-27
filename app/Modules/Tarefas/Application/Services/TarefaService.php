@@ -11,6 +11,9 @@ use App\Modules\Tarefas\Domain\Repositories\TarefaRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
+ */
 class TarefaService
 {
     /**

@@ -11,6 +11,9 @@ use App\Modules\Categorias\Domain\Repositories\CategoriaRepositoryInterface;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
+ */
 class CategoriaService
 {
     /**

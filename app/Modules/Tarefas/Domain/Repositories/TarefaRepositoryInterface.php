@@ -7,6 +7,9 @@ namespace App\Modules\Tarefas\Domain\Repositories;
 use App\Modules\Tarefas\Domain\Entities\Tarefa;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
+/**
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
+ */
 interface TarefaRepositoryInterface
 {
     public function findAll(): LengthAwarePaginator;

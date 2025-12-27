@@ -6,6 +6,9 @@ namespace App\Traits;
 
 use Illuminate\Http\JsonResponse;
 
+/**
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
+ */
 trait ApiResponse
 {
     /**

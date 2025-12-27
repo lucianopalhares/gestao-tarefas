@@ -10,6 +10,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * @mixin Categoria
+ * @author L. Palharês Rosa <lucianopalharesrosa@hotmail.com>
  */
 class CategoriaResource extends JsonResource
 {
