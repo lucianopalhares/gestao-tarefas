@@ -107,3 +107,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
     - Injeção de dependência dos Services nos Controllers.
     - Implementação de lógica de conclusão de tarefa com método PATCH dedicado.
     - Configuração inicial do Laravel Sanctum para futura autenticação.
+
+#### Correção de Persistência (Sessão 2)
+- **Problema:** `db:seed` populando apenas a tabela de usuários.
+- **Causa:** `DatabaseSeeder.php` não orquestrava as novas classes `CategoriaSeeder` e `TarefaSeeder`.
+- **Solução:** Refatorado `DatabaseSeeder` para incluir as entidades do projeto e corrigida a ordem de precedência (Categorias antes de Tarefas devido à FK).
