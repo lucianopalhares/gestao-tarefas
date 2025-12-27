@@ -130,3 +130,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **QA Final:** 27 testes automatizados com 145 asserções em 100% de sucesso.
 
 **Conclusão:** Projeto finalizado respeitando as premissas de UUID, SOLID, Clean Code e Documentação Ágil com IA.
+
+#### Testes de Endpoint (URL Local)
+- [x] **GET /api/categorias:** Resposta validada via cURL (JSON 200).
+- [x] **POST /api/tarefas:** Persistência confirmada via URL com payload JSON.
+- [x] **PATCH /api/tarefas/{id}/concluir:** Lógica de negócio validada em tempo real.
