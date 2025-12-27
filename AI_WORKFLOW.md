@@ -151,3 +151,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **Filtros:** Validada filtragem dinâmica via URL Query Params.
 - [x] **Exceções:** Confirmado retorno JSON 404 para registros inexistentes.
 - [x] **Acesso:** Verificado que as rotas estão acessíveis sem necessidade de Bearer Token (Sanctum), facilitando a auditoria.
+
+#### Paginação Dinâmica
+- [x] **Implementação:** Utilizado `LengthAwarePaginator` no Service.
+- [x] **Contrato de Resposta:** Integrado metadados de paginação (links/meta) via API Resources.
+- [x] **Dinamismo:** A API agora suporta navegação por páginas via query param `?page=X`.

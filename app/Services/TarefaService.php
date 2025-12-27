@@ -67,7 +67,7 @@ class TarefaService
     public function atualizar(string $id, array $dados): ?Tarefa
     {
         $tarefa = $this->buscarPorId($id);
-        
+
         if (!$tarefa) {
             return null;
         }
@@ -91,11 +91,11 @@ class TarefaService
     public function remover(string $id): bool
     {
         $tarefa = $this->buscarPorId($id);
-        
+
         if (!$tarefa) {
             return false;
         }
-        
+
         return $tarefa->delete();
     }
 
@@ -105,7 +105,7 @@ class TarefaService
     public function marcarComoConcluida(string $id): ?Tarefa
     {
         $tarefa = $this->buscarPorId($id);
-        
+
         if (!$tarefa) {
             return null;
         }
