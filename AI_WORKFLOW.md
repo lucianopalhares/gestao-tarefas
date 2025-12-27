@@ -145,3 +145,9 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - **Ação:** Configuração do `phpunit.xml` para utilizar SQLite em memória durante a execução dos testes.
 - **Motivo:** Garantir a integridade dos dados de desenvolvimento no PostgreSQL e aumentar a performance da suíte de testes.
 - **Resultado:** Os testes automatizados agora são idempotentes e não interferem na massa de dados usada para demonstração via Insomnia/Postman.
+
+#### Validação Pós-Refinamento
+- [x] **Regressão:** Executada suíte de testes (27+ testes) com 100% de sucesso.
+- [x] **Filtros:** Validada filtragem dinâmica via URL Query Params.
+- [x] **Exceções:** Confirmado retorno JSON 404 para registros inexistentes.
+- [x] **Acesso:** Verificado que as rotas estão acessíveis sem necessidade de Bearer Token (Sanctum), facilitando a auditoria.
