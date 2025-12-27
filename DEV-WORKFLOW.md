@@ -67,3 +67,9 @@ npm install -g @anthropic-ai/claude-code
 # Autenticação via Console Mode (API Key)
 # Selecionada Opção 2 no prompt de login
 claude
+
+### Configuração de Portabilidade (MCP)
+Caso o projeto seja executado em outra máquina, o caminho do MCP Filesystem deve ser atualizado para o diretório local correspondente:
+- **Arquivo:** `claude_desktop_config.json` (ou configurações da sua CLI)
+- **Campo:** `args` do mcpServer "filesystem"
+- **Valor:** Caminho absoluto da nova raiz do projeto.
