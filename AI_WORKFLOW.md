@@ -135,3 +135,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **GET /api/categorias:** Resposta validada via cURL (JSON 200).
 - [x] **POST /api/tarefas:** Persistência confirmada via URL com payload JSON.
 - [x] **PATCH /api/tarefas/{id}/concluir:** Lógica de negócio validada em tempo real.
+
+#### Entrega de Documentação Técnica
+- **Estratégia:** Documentação estática e portátil via Markdown e Collections.
+- **Arquivos:** `api-docs.md`, `insomnia-collection.json`, `postman-collection.json`.
+- **Decisão Técnica:** Optado por não utilizar Swagger UI para manter o projeto leve e focar na precisão dos exemplos de cURL e payloads manuais.
