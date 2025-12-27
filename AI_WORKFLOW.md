@@ -1,0 +1,67 @@
+# AI Workflow - Registro de Desenvolvimento
+
+## Informações do Projeto
+**Candidato:** Luciano Palhares Rosa
+**Período de desenvolvimento:** 27/12/2025 a 29/12/2025
+
+## Resumo Executivo
+Desenvolvimento de uma API RESTful completa para gerenciamento de tarefas utilizando o stack Laravel + PostgreSQL. O foco inicial desta sessão foi a configuração da infraestrutura Docker e a resolução de conflitos críticos de versão encontrados durante a inicialização do framework.
+
+---
+
+## Registro de Sessões
+
+### Sessão 1: Setup de Infraestrutura e Resolução de Conflitos
+**Data/Hora:** 27/12/2025 10:15
+**Duração:** 45 minutos
+**Fase do projeto:** Setup e Definição do Workflow
+**Ferramenta:** Terminal / Docker Engine
+
+#### Objetivo
+Configurar o ambiente containerizado com Docker e Docker Compose, realizando a instalação limpa do Laravel 11.
+
+#### Contexto Fornecido
+Utilização de `Dockerfile` customizado (PHP-FPM) e `docker-compose.yml` para orquestrar a aplicação, banco de dados PostgreSQL e servidor Nginx.
+
+#### Prompt Utilizado
+`docker run --rm -v $(pwd):/app composer create-project laravel/laravel:^11.0 .`
+
+#### Resultado Obtido
+A instalação inicial falhou por dois motivos principais:
+1. O diretório não estava vazio devido à presença prévia dos arquivos de configuração Docker.
+2. O `composer install` dentro do container falhou por incompatibilidade de versão: o arquivo `composer.lock` gerado exigia PHP >= 8.4, enquanto o ambiente inicial utilizava PHP 8.3.
+
+#### Avaliação
+| Aspecto | Nota (1-5) | Comentário |
+| :--- | :---: | :--- |
+| Correção funcional | 2 | O setup automático quebrou devido a dependências externas. |
+| Qualidade do código | 5 | A estrutura de containers e a escolha do PHP 8.4 garantem modernidade. |
+| Aderência ao pedido | 5 | Segue rigorosamente a stack técnica exigida. |
+
+#### Classificação do Resultado
+- [ ] Funcionou perfeitamente usado sem alterações
+- [ ] Ajustes menores pequenas correções necessárias
+- [x] Ajustes significativos retrabalho considerável
+- [ ] Descartado não aproveitado
+
+#### Ajustes Realizados
+1. Alteração da imagem base no `Dockerfile` de `php:8.3-fpm` para `php:8.4-fpm`.
+2. Execução do projeto em diretório temporário para contornar a validação de pasta vazia do Composer, seguida da migração manual dos arquivos para a raiz.
+3. Atualização do `command` no `docker-compose.yml` para garantir a persistência do processo FPM após o install.
+
+#### Aprendizado
+A importância de validar a paridade entre a imagem de runtime e as versões de dependências (Symfony/Laravel) antes da automação total do workflow de CI/CD local.
+
+---
+
+## Métricas Consolidadas (Parcial)
+### Estatísticas de Uso
+| Métrica | Valor |
+| :--- | :--- |
+| Total de sessões/interações | 1 |
+| Sessões com ajustes significativos | 1 (100%) |
+
+### Distribuição por Fase
+| Fase | Interações | Taxa de Sucesso |
+| :--- | :--- | :--- |
+| Setup / Planejamento | 1 | 0% |

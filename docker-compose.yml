@@ -1,0 +1,62 @@
+services:
+  # App Service (Laravel)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gestao-tarefas-app
+    container_name: gestao-tarefas-app
+    restart: unless-stopped
+    tty: true
+    environment:
+      SERVICE_NAME: app
+      SERVICE_TAGS: dev
+    working_dir: /var/www
+    command: sh -c "
+      composer install &&
+      until pg_isready -h db -p 5432; do echo 'Aguardando Postgres...'; sleep 2; done &&
+      php artisan migrate --force &&
+      php-fpm"
+    volumes:
+      - ./:/var/www
+    networks:
+      - task-network
+
+  # Nginx Service
+  webserver:
+    image: nginx:alpine
+    container_name: gestao-tarefas-nginx
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker-config/nginx:/etc/nginx/conf.d/
+    networks:
+      - task-network
+
+  # Database Service (Postgres)
+  db:
+    image: postgres:16-alpine
+    container_name: gestao-tarefas-db
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DATABASE: ${DB_DATABASE:-gestao_tarefas}
+      POSTGRES_USER: ${DB_USERNAME:-admin}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - task-network
+
+networks:
+  task-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
