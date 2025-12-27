@@ -182,3 +182,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **Desacoplamento de Dados:** Implementação de **DTOs** imutáveis (readonly) para transferência segura de dados entre camadas.
 - [x] **Inversão de Dependência:** Uso de interfaces de Repositório (`Domain/Repositories`) para isolar a lógica de negócio da persistência (Eloquent).
 - [x] **Clean Architecture:** Separação clara entre Entidades de Domínio, Serviços de Aplicação e Implementações de Infraestrutura.
+
+#### Governança e Decisões Arquiteturais
+- [x] **ADR (Architecture Decision Record):** Documentada a transição para DDD, justificando o uso de DTOs e Repository Pattern.
+- [x] **Refatoração de Infraestrutura:** Removidos diretórios legados do MVC clássico (`app/Models`, `app/Services`) para evitar ambiguidade.
+- [x] **Análise Estática:** Preparação do ambiente para validação de tipos via PHPStan (Nível 5).
