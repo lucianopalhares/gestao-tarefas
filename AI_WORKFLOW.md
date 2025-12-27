@@ -161,3 +161,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **Logging Estruturado:** Implementado `Log::error` com context (ID, payload e Stack Trace) em todas as operações de escrita (`Service`).
 - [x] **Resiliência:** Uso de blocos `try/catch` para garantir que falhas críticas sejam registradas antes de interromper o fluxo.
 - [x] **Debug:** Logs centralizados em `storage/logs/laravel.log`, facilitando a manutenção sem expor detalhes sensíveis na resposta da API.
+
+#### Health Check e Monitoramento
+- [x] **Disponibilidade:** Criado endpoint `GET /api/health` para monitoramento de prontidão (Readiness Probe).
+- [x] **Diagnóstico:** Resposta inclui versão do PHP e estado da conexão ativa com o PostgreSQL.
+- [x] **Infraestrutura:** Rota pública projetada para integração com Orquestradores de Containers (Docker/K8s).
