@@ -23,7 +23,7 @@ API RESTful desenvolvida em Laravel 11 para gerenciamento de tarefas e categoria
 ### 1. Clone o repositório
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/lucianopalhares/gestao-tarefas.git
 cd gestao-tarefas
 ```
 
