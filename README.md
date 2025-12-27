@@ -247,6 +247,7 @@ Transformação consistente de dados para JSON:
 - Estrutura padronizada de resposta
 
 ### Testes Automatizados
+A suíte de testes utiliza **SQLite in-memory**, garantindo que o banco de dados PostgreSQL permaneça intacto com os dados dos seeders durante a execução do QA.
 27 testes Feature garantindo:
 - CRUD completo de ambos os recursos
 - Validações de campos obrigatórios

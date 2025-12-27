@@ -140,3 +140,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - **Estratégia:** Documentação estática e portátil via Markdown e Collections.
 - **Arquivos:** `api-docs.md`, `insomnia-collection.json`, `postman-collection.json`.
 - **Decisão Técnica:** Optado por não utilizar Swagger UI para manter o projeto leve e focar na precisão dos exemplos de cURL e payloads manuais.
+
+#### Isolamento de Ambiente de Testes
+- **Ação:** Configuração do `phpunit.xml` para utilizar SQLite em memória durante a execução dos testes.
+- **Motivo:** Garantir a integridade dos dados de desenvolvimento no PostgreSQL e aumentar a performance da suíte de testes.
+- **Resultado:** Os testes automatizados agora são idempotentes e não interferem na massa de dados usada para demonstração via Insomnia/Postman.
