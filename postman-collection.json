@@ -1,0 +1,245 @@
+{
+  "info": {
+    "name": "API Gestão de Tarefas",
+    "description": "API RESTful para gerenciamento de tarefas e categorias - Laravel 11",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Categorias",
+      "item": [
+        {
+          "name": "Listar Todas as Categorias",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categorias",
+              "host": ["{{base_url}}"],
+              "path": ["categorias"]
+            }
+          }
+        },
+        {
+          "name": "Criar Categoria",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Projetos\",\n  \"cor\": \"#F59E0B\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categorias",
+              "host": ["{{base_url}}"],
+              "path": ["categorias"]
+            }
+          }
+        },
+        {
+          "name": "Buscar Categoria por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categorias/654b7592-6065-4673-8ba1-0617ce61c461",
+              "host": ["{{base_url}}"],
+              "path": ["categorias", "654b7592-6065-4673-8ba1-0617ce61c461"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Categoria",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Trabalho Urgente\",\n  \"cor\": \"#EF4444\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categorias/654b7592-6065-4673-8ba1-0617ce61c461",
+              "host": ["{{base_url}}"],
+              "path": ["categorias", "654b7592-6065-4673-8ba1-0617ce61c461"]
+            }
+          }
+        },
+        {
+          "name": "Remover Categoria",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categorias/654b7592-6065-4673-8ba1-0617ce61c461",
+              "host": ["{{base_url}}"],
+              "path": ["categorias", "654b7592-6065-4673-8ba1-0617ce61c461"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tarefas",
+      "item": [
+        {
+          "name": "Listar Todas as Tarefas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tarefas",
+              "host": ["{{base_url}}"],
+              "path": ["tarefas"]
+            }
+          }
+        },
+        {
+          "name": "Criar Tarefa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Implementar autenticação JWT\",\n  \"descricao\": \"Adicionar autenticação usando Laravel Sanctum\",\n  \"categoria_id\": \"654b7592-6065-4673-8ba1-0617ce61c461\",\n  \"prioridade\": \"urgente\",\n  \"status\": \"em_andamento\",\n  \"data_vencimento\": \"2025-12-28 18:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tarefas",
+              "host": ["{{base_url}}"],
+              "path": ["tarefas"]
+            }
+          }
+        },
+        {
+          "name": "Buscar Tarefa por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tarefas/918a24e7-4d4f-4229-b644-b600eb5bcf70",
+              "host": ["{{base_url}}"],
+              "path": ["tarefas", "918a24e7-4d4f-4229-b644-b600eb5bcf70"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Tarefa",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Reunião de planejamento trimestral - URGENTE\",\n  \"prioridade\": \"urgente\",\n  \"status\": \"em_andamento\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tarefas/918a24e7-4d4f-4229-b644-b600eb5bcf70",
+              "host": ["{{base_url}}"],
+              "path": ["tarefas", "918a24e7-4d4f-4229-b644-b600eb5bcf70"]
+            }
+          }
+        },
+        {
+          "name": "Marcar Tarefa como Concluída",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tarefas/918a24e7-4d4f-4229-b644-b600eb5bcf70/concluir",
+              "host": ["{{base_url}}"],
+              "path": ["tarefas", "918a24e7-4d4f-4229-b644-b600eb5bcf70", "concluir"]
+            }
+          }
+        },
+        {
+          "name": "Remover Tarefa",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tarefas/918a24e7-4d4f-4229-b644-b600eb5bcf70",
+              "host": ["{{base_url}}"],
+              "path": ["tarefas", "918a24e7-4d4f-4229-b644-b600eb5bcf70"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-12-27T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_gestao_tarefas",
+      "_type": "workspace",
+      "name": "API Gestão de Tarefas",
+      "description": "API RESTful para gerenciamento de tarefas e categorias - Laravel 11",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8000/api"
+      },
+      "parentId": "wrk_gestao_tarefas"
+    },
+    {
+      "_id": "req_categorias_list",
+      "_type": "request",
+      "parentId": "fld_categorias",
+      "name": "Listar Todas as Categorias",
+      "method": "GET",
+      "url": "{{ _.base_url }}/categorias",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_categorias_create",
+      "_type": "request",
+      "parentId": "fld_categorias",
+      "name": "Criar Categoria",
+      "method": "POST",
+      "url": "{{ _.base_url }}/categorias",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Projetos\",\n  \"cor\": \"#F59E0B\"\n}"
+      }
+    },
+    {
+      "_id": "req_categorias_show",
+      "_type": "request",
+      "parentId": "fld_categorias",
+      "name": "Buscar Categoria por ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/categorias/654b7592-6065-4673-8ba1-0617ce61c461",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_categorias_update",
+      "_type": "request",
+      "parentId": "fld_categorias",
+      "name": "Atualizar Categoria",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/categorias/654b7592-6065-4673-8ba1-0617ce61c461",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Trabalho Urgente\",\n  \"cor\": \"#EF4444\"\n}"
+      }
+    },
+    {
+      "_id": "req_categorias_delete",
+      "_type": "request",
+      "parentId": "fld_categorias",
+      "name": "Remover Categoria",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/categorias/654b7592-6065-4673-8ba1-0617ce61c461",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_tarefas_list",
+      "_type": "request",
+      "parentId": "fld_tarefas",
+      "name": "Listar Todas as Tarefas",
+      "method": "GET",
+      "url": "{{ _.base_url }}/tarefas",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_tarefas_create",
+      "_type": "request",
+      "parentId": "fld_tarefas",
+      "name": "Criar Tarefa",
+      "method": "POST",
+      "url": "{{ _.base_url }}/tarefas",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Implementar autenticação JWT\",\n  \"descricao\": \"Adicionar autenticação usando Laravel Sanctum\",\n  \"categoria_id\": \"654b7592-6065-4673-8ba1-0617ce61c461\",\n  \"prioridade\": \"urgente\",\n  \"status\": \"em_andamento\",\n  \"data_vencimento\": \"2025-12-28 18:00:00\"\n}"
+      }
+    },
+    {
+      "_id": "req_tarefas_show",
+      "_type": "request",
+      "parentId": "fld_tarefas",
+      "name": "Buscar Tarefa por ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/tarefas/918a24e7-4d4f-4229-b644-b600eb5bcf70",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_tarefas_update",
+      "_type": "request",
+      "parentId": "fld_tarefas",
+      "name": "Atualizar Tarefa",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/tarefas/918a24e7-4d4f-4229-b644-b600eb5bcf70",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Reunião de planejamento trimestral - URGENTE\",\n  \"prioridade\": \"urgente\",\n  \"status\": \"em_andamento\"\n}"
+      }
+    },
+    {
+      "_id": "req_tarefas_concluir",
+      "_type": "request",
+      "parentId": "fld_tarefas",
+      "name": "Marcar Tarefa como Concluída",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/tarefas/918a24e7-4d4f-4229-b644-b600eb5bcf70/concluir",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_tarefas_delete",
+      "_type": "request",
+      "parentId": "fld_tarefas",
+      "name": "Remover Tarefa",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/tarefas/918a24e7-4d4f-4229-b644-b600eb5bcf70",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "fld_categorias",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_tarefas",
+      "name": "Categorias",
+      "description": "Endpoints para gerenciamento de categorias"
+    },
+    {
+      "_id": "fld_tarefas",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_tarefas",
+      "name": "Tarefas",
+      "description": "Endpoints para gerenciamento de tarefas"
+    }
+  ]
+}
