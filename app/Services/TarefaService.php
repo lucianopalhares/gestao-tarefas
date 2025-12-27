@@ -5,23 +5,24 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\Tarefa;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
 
 class TarefaService
 {
     /**
-     * Lista todas as tarefas com relacionamentos
+     * Lista todas as tarefas com relacionamentos paginadas
      */
-    public function listarTodas(): Collection
+    public function listarTodas(): LengthAwarePaginator
     {
-        return Tarefa::with('categoria')->get();
+        return Tarefa::with('categoria')->paginate(15);
     }
 
     /**
-     * Lista tarefas com filtros opcionais combinados
+     * Lista tarefas com filtros opcionais combinados e paginação
      */
-    public function listarComFiltros(?string $status = null, ?string $prioridade = null): Collection
+    public function listarComFiltros(?string $status = null, ?string $prioridade = null): LengthAwarePaginator
     {
         $query = Tarefa::with('categoria');
 
@@ -33,7 +34,7 @@ class TarefaService
             $query->where('prioridade', $prioridade);
         }
 
-        return $query->get();
+        return $query->paginate(15);
     }
 
     /**
