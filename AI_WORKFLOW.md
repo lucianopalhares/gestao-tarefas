@@ -192,3 +192,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **PHPStan / Larastan:** Implementada análise estática de código no Nível 5 (Rigoroso).
 - [x] **Tipagem Segura:** Resolvidas inconsistências de propriedades Eloquent via PHPDoc `@mixin`.
 - [x] **Integração:** Adicionado comando `composer analyze` para facilitar auditorias de código e CI/CD.
+
+#### Resiliência de Infraestrutura (Docker)
+- [x] **Healthcheck:** Configurada verificação ativa de integridade no PostgreSQL (`pg_isready`).
+- [x] **Orquestração Dinâmica:** Definida dependência condicional (`service_healthy`) no serviço da aplicação.
+- [x] **Automação:** Simplificação do script de entrypoint, removendo loops manuais e delegando a gestão de estado ao Docker Engine.
