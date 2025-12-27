@@ -17,6 +17,11 @@ Desenvolvimento de uma API RESTful completa para gerenciamento de tarefas utiliz
 **Fase do projeto:** Setup e Definição do Workflow
 **Ferramenta:** Terminal / Docker Engine
 
+#### Resolução de Problemas - Setup da CLI
+- **Desafio:** Erro de autenticação no Claude Code solicitando assinatura Pro/Max.
+- **Solução:** Alteração do método de login para "Anthropic Console account" utilizando créditos de API.
+- **Resultado:** CLI operacional e integrada ao terminal do VS Code, permitindo execução de comandos Docker diretamente pela IA.
+
 #### Objetivo
 Configurar o ambiente containerizado com Docker e Docker Compose, realizando a instalação limpa do Laravel 11.
 
@@ -65,3 +70,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 | Fase | Interações | Taxa de Sucesso |
 | :--- | :--- | :--- |
 | Setup / Planejamento | 1 | 0% |
+
+## Sessão 2: Modelagem e Estrutura de Dados
+**Data:** 27/12/2025
+**Objetivo:** Criação das entidades Categorias e Tarefas com UUID v4.
+**Status:** Iniciando execução via Claude Code CLI.

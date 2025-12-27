@@ -8,11 +8,8 @@ Configuração de Desenvolvimento com IA
 
 ## 1. Ambiente de Desenvolvimento
 ### 1.1 Ferramentas de IA Configuradas
-
-Ferramenta | Versão | Propósito Principal
---- | --- | ---
-Claude Code | [Sua versão] | Automação de codificação, refatoração e geração de testes via CLI
-Claude 3.5 Sonnet | Latest | Brainstorming de arquitetura e validação de lógica complexa
+- **Claude Code:** v2.0.76
+- **Status:** Autenticado via Anthropic Console (API Usage Billing)
 
 ### 1.2 IDEs e Extensões
 - **IDE:** VS Code
