@@ -8,6 +8,7 @@ use App\Models\Tarefa;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
 
 class TarefaService
 {
@@ -50,15 +51,24 @@ class TarefaService
      */
     public function criar(array $dados): Tarefa
     {
-        return Tarefa::create([
-            'titulo' => $dados['titulo'],
-            'descricao' => $dados['descricao'] ?? null,
-            'categoria_id' => $dados['categoria_id'],
-            'prioridade' => $dados['prioridade'],
-            'status' => $dados['status'] ?? 'pendente',
-            'data_vencimento' => $dados['data_vencimento'],
-            'data_conclusao' => $dados['data_conclusao'] ?? null,
-        ]);
+        try {
+            return Tarefa::create([
+                'titulo' => $dados['titulo'],
+                'descricao' => $dados['descricao'] ?? null,
+                'categoria_id' => $dados['categoria_id'],
+                'prioridade' => $dados['prioridade'],
+                'status' => $dados['status'] ?? 'pendente',
+                'data_vencimento' => $dados['data_vencimento'],
+                'data_conclusao' => $dados['data_conclusao'] ?? null,
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Erro ao criar tarefa', [
+                'dados' => $dados,
+                'erro' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            throw $e;
+        }
     }
 
     /**
@@ -66,23 +76,33 @@ class TarefaService
      */
     public function atualizar(string $id, array $dados): ?Tarefa
     {
-        $tarefa = $this->buscarPorId($id);
+        try {
+            $tarefa = $this->buscarPorId($id);
 
-        if (!$tarefa) {
-            return null;
+            if (!$tarefa) {
+                return null;
+            }
+
+            $tarefa->update([
+                'titulo' => $dados['titulo'] ?? $tarefa->titulo,
+                'descricao' => $dados['descricao'] ?? $tarefa->descricao,
+                'categoria_id' => $dados['categoria_id'] ?? $tarefa->categoria_id,
+                'prioridade' => $dados['prioridade'] ?? $tarefa->prioridade,
+                'status' => $dados['status'] ?? $tarefa->status,
+                'data_vencimento' => $dados['data_vencimento'] ?? $tarefa->data_vencimento,
+                'data_conclusao' => $dados['data_conclusao'] ?? $tarefa->data_conclusao,
+            ]);
+
+            return $tarefa->fresh(['categoria']);
+        } catch (\Exception $e) {
+            Log::error('Erro ao atualizar tarefa', [
+                'id' => $id,
+                'dados' => $dados,
+                'erro' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            throw $e;
         }
-
-        $tarefa->update([
-            'titulo' => $dados['titulo'] ?? $tarefa->titulo,
-            'descricao' => $dados['descricao'] ?? $tarefa->descricao,
-            'categoria_id' => $dados['categoria_id'] ?? $tarefa->categoria_id,
-            'prioridade' => $dados['prioridade'] ?? $tarefa->prioridade,
-            'status' => $dados['status'] ?? $tarefa->status,
-            'data_vencimento' => $dados['data_vencimento'] ?? $tarefa->data_vencimento,
-            'data_conclusao' => $dados['data_conclusao'] ?? $tarefa->data_conclusao,
-        ]);
-
-        return $tarefa->fresh(['categoria']);
     }
 
     /**
@@ -90,13 +110,22 @@ class TarefaService
      */
     public function remover(string $id): bool
     {
-        $tarefa = $this->buscarPorId($id);
+        try {
+            $tarefa = $this->buscarPorId($id);
 
-        if (!$tarefa) {
-            return false;
+            if (!$tarefa) {
+                return false;
+            }
+
+            return $tarefa->delete();
+        } catch (\Exception $e) {
+            Log::error('Erro ao remover tarefa', [
+                'id' => $id,
+                'erro' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            throw $e;
         }
-
-        return $tarefa->delete();
     }
 
     /**
@@ -104,18 +133,27 @@ class TarefaService
      */
     public function marcarComoConcluida(string $id): ?Tarefa
     {
-        $tarefa = $this->buscarPorId($id);
+        try {
+            $tarefa = $this->buscarPorId($id);
 
-        if (!$tarefa) {
-            return null;
+            if (!$tarefa) {
+                return null;
+            }
+
+            $tarefa->update([
+                'status' => 'concluida',
+                'data_conclusao' => Carbon::now(),
+            ]);
+
+            return $tarefa->fresh(['categoria']);
+        } catch (\Exception $e) {
+            Log::error('Erro ao marcar tarefa como concluída', [
+                'id' => $id,
+                'erro' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            throw $e;
         }
-
-        $tarefa->update([
-            'status' => 'concluida',
-            'data_conclusao' => Carbon::now(),
-        ]);
-
-        return $tarefa->fresh(['categoria']);
     }
 
     /**

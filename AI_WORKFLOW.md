@@ -156,3 +156,8 @@ A importância de validar a paridade entre a imagem de runtime e as versões de 
 - [x] **Implementação:** Utilizado `LengthAwarePaginator` no Service.
 - [x] **Contrato de Resposta:** Integrado metadados de paginação (links/meta) via API Resources.
 - [x] **Dinamismo:** A API agora suporta navegação por páginas via query param `?page=X`.
+
+#### Observabilidade e Tratamento de Exceções
+- [x] **Logging Estruturado:** Implementado `Log::error` com context (ID, payload e Stack Trace) em todas as operações de escrita (`Service`).
+- [x] **Resiliência:** Uso de blocos `try/catch` para garantir que falhas críticas sejam registradas antes de interromper o fluxo.
+- [x] **Debug:** Logs centralizados em `storage/logs/laravel.log`, facilitando a manutenção sem expor detalhes sensíveis na resposta da API.

@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\Categoria;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Log;
 
 class CategoriaService
 {
@@ -30,10 +31,19 @@ class CategoriaService
      */
     public function criar(array $dados): Categoria
     {
-        return Categoria::create([
-            'nome' => $dados['nome'],
-            'cor' => $dados['cor'],
-        ]);
+        try {
+            return Categoria::create([
+                'nome' => $dados['nome'],
+                'cor' => $dados['cor'],
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Erro ao criar categoria', [
+                'dados' => $dados,
+                'erro' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            throw $e;
+        }
     }
 
     /**
@@ -41,18 +51,28 @@ class CategoriaService
      */
     public function atualizar(string $id, array $dados): ?Categoria
     {
-        $categoria = $this->buscarPorId($id);
-        
-        if (!$categoria) {
-            return null;
+        try {
+            $categoria = $this->buscarPorId($id);
+
+            if (!$categoria) {
+                return null;
+            }
+
+            $categoria->update([
+                'nome' => $dados['nome'] ?? $categoria->nome,
+                'cor' => $dados['cor'] ?? $categoria->cor,
+            ]);
+
+            return $categoria->fresh();
+        } catch (\Exception $e) {
+            Log::error('Erro ao atualizar categoria', [
+                'id' => $id,
+                'dados' => $dados,
+                'erro' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            throw $e;
         }
-
-        $categoria->update([
-            'nome' => $dados['nome'] ?? $categoria->nome,
-            'cor' => $dados['cor'] ?? $categoria->cor,
-        ]);
-
-        return $categoria->fresh();
     }
 
     /**
@@ -60,12 +80,21 @@ class CategoriaService
      */
     public function remover(string $id): bool
     {
-        $categoria = $this->buscarPorId($id);
-        
-        if (!$categoria) {
-            return false;
+        try {
+            $categoria = $this->buscarPorId($id);
+
+            if (!$categoria) {
+                return false;
+            }
+
+            return $categoria->delete();
+        } catch (\Exception $e) {
+            Log::error('Erro ao remover categoria', [
+                'id' => $id,
+                'erro' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            throw $e;
         }
-        
-        return $categoria->delete();
     }
 }
